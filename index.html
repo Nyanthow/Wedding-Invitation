@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Yoal &amp; Emaan — A Wedding Invitation</title>
+<title>Yoal &amp; Emman — A Wedding Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -11,18 +11,21 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <style>
 :root{
-  --ivory:#F6F2EB;
-  --ivory-2:#EEE6D8;
-  --burgundy:#5C1022;
+  --ivory:#F8F4EE;
+  --ivory-2:#F3ECE2;
+  --burgundy:#5B1027;
   --burgundy-2:#6B1E32;
   --burgundy-deep:#3D0B17;
+  --cherry:#7A223D;
   --olive:#6B7442;
   --moss:#596238;
   --gold:#C7A46A;
   --gold-soft:#D8BD8C;
   --gold-dim:#A78751;
-  --beige:#EEE6D8;
+  --beige:#F3ECE2;
   --beige-2:#E3D7BD;
+  --cream:#F8F4EE;
+  --cream-text:#F7EFE4;
   --charcoal:#2B2B2B;
   --ease-luxe: cubic-bezier(.25,.86,.36,1);
   --ease-soft: cubic-bezier(.45,0,.15,1);
@@ -245,7 +248,7 @@ html[dir="rtl"] .pre-label{ font-family:'Cairo',sans-serif; letter-spacing:.08em
   font-family:'Cinzel', serif; letter-spacing:.42em; font-size:10.5px; color:var(--burgundy);
   text-transform:uppercase; margin-bottom:36px; opacity:0;
 }
-html[dir="rtl"] .invite-label{ font-family:'Cairo',sans-serif; letter-spacing:.08em; font-weight:600; }
+html[dir="rtl"] .invite-label{ font-family:'Cairo',sans-serif; letter-spacing:.08em; }
 .envelope{
   position:relative; width:100%; aspect-ratio:3/2; transform-style:preserve-3d;
   filter: drop-shadow(0 36px 60px rgba(91,10,31,0.16)) drop-shadow(0 8px 16px rgba(91,10,31,0.08));
@@ -479,7 +482,7 @@ html[dir="rtl"] .btn-gold{ font-family:'Cairo',sans-serif; letter-spacing:.04em;
   transform:skewX(-20deg); transition:left .8s ease;
 }
 .btn-gold:hover::after{ left:150%; }
-.btn-gold:hover{ box-shadow:0 14px 38px rgba(212,175,55,0.4); transform:translateY(-3px); }
+.btn-gold:hover{ box-shadow:0 14px 38px rgba(212,175,55,0.4), 0 6px 20px rgba(122,34,61,0.25); transform:translateY(-3px); }
 .btn-gold:active{ transform:translateY(-1px) scale(.98); }
 .btn-gold svg{ width:13px; height:13px; transition:transform .4s var(--ease-out-quint); }
 .btn-gold:hover svg{ transform:translateY(3px); }
@@ -554,7 +557,7 @@ html[dir="rtl"] .tl-year{ font-family:'Cairo',sans-serif; letter-spacing:.04em; 
   transition:transform .55s var(--ease-out-quint), box-shadow .55s var(--ease-out-quint), border-color .4s ease;
 }
 .detail-card::before{ content:''; position:absolute; top:0; left:50%; width:0; height:1px; background:var(--gold); transition:width .5s var(--ease-out-quint), left .5s var(--ease-out-quint); }
-.detail-card:hover{ transform:translateY(-8px); box-shadow:0 22px 50px rgba(91,10,31,0.1); border-color:rgba(212,175,55,.5); }
+.detail-card:hover{ transform:translateY(-8px); box-shadow:0 26px 60px rgba(31,4,10,0.28); border-color:rgba(212,175,55,.6); }
 .detail-card:hover::before{ width:100%; left:0; }
 .detail-icon{ width:30px; height:30px; margin:0 auto 18px; color:var(--gold-dim); }
 .detail-card h4{ font-family:'Cinzel',serif; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--burgundy); margin:0 0 12px; }
@@ -636,9 +639,9 @@ html[dir="rtl"] .sch-time{ font-family:'Cairo',sans-serif; width:auto; }
 
 /* ---- RSVP ---- */
 .rsvp-card{
-  margin-top:var(--space-3); background:rgba(255,255,255,0.5); backdrop-filter:blur(18px) saturate(140%);
-  border:1px solid rgba(212,175,55,0.35); border-radius:6px; padding:clamp(32px,5vw,52px);
-  box-shadow:0 40px 80px rgba(91,10,31,0.1); text-align:left;
+  margin-top:var(--space-3); background:rgba(248,244,238,0.94); backdrop-filter:blur(18px) saturate(140%);
+  border:1px solid rgba(212,175,55,0.45); border-radius:6px; padding:clamp(32px,5vw,52px);
+  box-shadow:0 40px 90px rgba(31,4,10,0.35); text-align:left;
 }
 html[dir="rtl"] .rsvp-card{ text-align:right; }
 .field{ margin-bottom:28px; position:relative; }
@@ -786,26 +789,64 @@ html[dir="rtl"] .outro-seal{ font-family:'Amiri',serif; font-size:14px; }
 }
 .botanical-divider path, .botanical-divider circle{ stroke:var(--gold-dim); fill:none; }
 
-/* ---- section background continuity ---- */
-#welcome{ background:var(--ivory); }
+/* ---- section background continuity: alternating wine / cream depth ---- */
+#hero{
+  background:
+    radial-gradient(ellipse 75% 60% at 50% 0%, rgba(212,175,55,0.10), transparent 60%),
+    linear-gradient(170deg, var(--burgundy) 0%, var(--burgundy-2) 46%, var(--burgundy-deep) 100%);
+}
+#welcome{ background:var(--cream); }
 #couple{
   background:
-    radial-gradient(ellipse 70% 50% at 100% 10%, rgba(107,116,66,0.04), transparent 55%),
-    var(--ivory);
+    radial-gradient(ellipse 70% 55% at 85% 0%, rgba(212,175,55,0.09), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 10% 100%, rgba(0,0,0,0.12), transparent 55%),
+    linear-gradient(165deg, var(--burgundy-2) 0%, var(--burgundy) 55%, var(--burgundy-deep) 100%);
 }
-#story{ background:var(--beige); }
+#story{ background:var(--cream); }
 #details.details-section{
-  background:linear-gradient(180deg,var(--beige),var(--beige) 94%, var(--ivory));
+  background:
+    radial-gradient(ellipse 65% 50% at 15% 0%, rgba(212,175,55,0.09), transparent 55%),
+    linear-gradient(165deg, var(--burgundy) 0%, var(--cherry) 50%, var(--burgundy-deep) 100%);
 }
-#gallery{ background:var(--ivory); }
-#venue{ background:var(--beige); }
-#schedule{ background:var(--ivory); }
-#rsvp{ background:var(--beige); }
-#gift{ background:var(--ivory); }
-#wishes{ background:var(--beige); }
+#gallery{ background:var(--cream); }
+#venue{
+  background:
+    radial-gradient(ellipse 60% 50% at 90% 100%, rgba(212,175,55,0.08), transparent 55%),
+    linear-gradient(160deg, var(--burgundy-2) 0%, var(--burgundy) 60%, var(--burgundy-deep) 100%);
+}
+#schedule{ background:var(--cream); }
+#rsvp{
+  background:
+    radial-gradient(ellipse 65% 50% at 20% 0%, rgba(212,175,55,0.09), transparent 55%),
+    linear-gradient(165deg, var(--burgundy) 0%, var(--cherry) 55%, var(--burgundy-deep) 100%);
+}
+#gift{ background:var(--cream); }
+#wishes{
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 0%, rgba(212,175,55,0.08), transparent 55%),
+    linear-gradient(160deg, var(--burgundy-2) 0%, var(--burgundy) 60%, var(--burgundy-deep) 100%);
+}
+
+/* ---- dark (wine/burgundy) section text overrides — keep cards light, lift headings onto gold/cream ---- */
+#hero .eyebrow, #couple .eyebrow, #details .eyebrow, #venue .eyebrow, #rsvp .eyebrow, #wishes .eyebrow{ color:var(--gold-soft); opacity:.9; }
+#hero .head-script, #couple .head-script, #details .head-script, #venue .head-script, #rsvp .head-script, #wishes .head-script{ color:var(--gold-soft); }
+#venue .body-copy, #rsvp .body-copy{ color:var(--cream-text); opacity:.82; }
+#hero .child-name{ color:var(--gold-soft); }
+#hero .rel, #hero .parents{ color:var(--cream-text); }
+#hero .rel{ opacity:.62; }
+#hero .parents{ opacity:.85; }
+#hero .calli-name{ color:var(--gold-soft); }
+#hero .hero-msg{ color:var(--cream-text); opacity:.85; }
+#hero .scroll-cue{ opacity:.6; }
+#couple .couple-card h3{ color:var(--gold-soft); }
+#couple .couple-card p{ color:var(--cream-text); opacity:.78; }
+#details .cd-num{ color:var(--gold-soft); }
+#details .cd-label{ color:var(--cream-text); opacity:.65; }
+#details .cd-unit:not(:last-child)::after{ color:var(--gold-soft); }
+#wishes .wish-card{ background:var(--ivory-card, var(--ivory)); }
 
 /* ---- FINAL & OUTRO section transition band ---- */
-#final{ margin-bottom:0; }
+#final{ margin-bottom:0; background:linear-gradient(168deg, var(--burgundy-2) 0%, var(--burgundy-deep) 55%, var(--burgundy-deep) 100%); }
 #outro{ margin-top:0; }
 
 /* smooth section edge blending */
@@ -814,11 +855,11 @@ html[dir="rtl"] .outro-seal{ font-family:'Amiri',serif; font-size:14px; }
 #gift::after, #wishes::after {
   content:''; display:block; position:absolute; bottom:-1px; left:0; right:0; height:80px; pointer-events:none; z-index:2;
 }
-#welcome::after{ background:linear-gradient(to bottom, transparent, var(--ivory)); }
-#couple::after{ background:linear-gradient(to bottom, transparent, var(--beige)); }
-#gallery::after{ background:linear-gradient(to bottom, transparent, var(--beige)); }
-#schedule::after{ background:linear-gradient(to bottom, transparent, var(--beige)); }
-#gift::after{ background:linear-gradient(to bottom, transparent, var(--beige)); }
+#welcome::after{ background:linear-gradient(to bottom, transparent, var(--cream)); }
+#couple::after{ background:linear-gradient(to bottom, transparent, var(--burgundy-deep)); }
+#gallery::after{ background:linear-gradient(to bottom, transparent, var(--cream)); }
+#schedule::after{ background:linear-gradient(to bottom, transparent, var(--cream)); }
+#gift::after{ background:linear-gradient(to bottom, transparent, var(--cream)); }
 
 /* ---- footer ---- */
 footer{
@@ -892,7 +933,7 @@ html[dir="rtl"] #music-toast{ right:auto; left:24px; font-family:'Cairo',sans-se
   <div class="gate-choices">
     <button class="gate-btn" data-lang="en" onclick="chooseLang('en')">
       <span class="gate-btn-label">English</span>
-      <span class="gate-btn-script">Yoal &amp; Emaan</span>
+      <span class="gate-btn-script">Yoal &amp; Emman</span>
     </button>
     <button class="gate-btn" data-lang="ar" onclick="chooseLang('ar')">
       <span class="gate-btn-label" style="font-family:'Cairo',sans-serif; letter-spacing:.04em;">العربية</span>
@@ -929,7 +970,7 @@ html[dir="rtl"] #music-toast{ right:auto; left:24px; font-family:'Cairo',sans-se
           <div class="amp lang-en">Together With Their Families</div>
           <div class="amp lang-ar">بمشاركة عائلتيهما الكريمتين</div>
           <div class="seam"></div>
-          <div class="yn lang-en">Yoal &amp; Emaan</div>
+          <div class="yn lang-en">Yoal &amp; Emman</div>
           <div class="yn lang-ar">يوآل وإيمان</div>
         </div>
       </div>
@@ -955,19 +996,19 @@ html[dir="rtl"] #music-toast{ right:auto; left:24px; font-family:'Cairo',sans-se
       <div class="child-name lang-ar">يوآل</div>
       <div class="rel lang-en">Beloved Son Of</div>
       <div class="rel lang-ar">الابن العزيز لـ</div>
-      <div class="parents lang-en">Hon. John Gatwech Lul <span class="amp-small">&amp;</span> Madam Mary Nyadeng Kailech</div>
+      <div class="parents lang-en">Hon. John Gatwech Lul <span class="amp-small">&amp;</span> Mrs.Mary Nyadeng Kailech</div>
       <div class="parents lang-ar">السيد جون جاتويتش لول <span class="amp-small">و</span> السيدة ماري نيادينغ كايليتش</div>
     </div>
 
     <div class="divider reveal"><span class="line"></span><span class="mark"><svg viewBox="0 0 34 14"><path d="M2 7 Q9 1 17 7 Q25 13 32 7"/></svg></span><span class="line"></span></div>
 
     <div class="parent-block reveal">
-      <div class="child-name lang-en">Emaan</div>
+      <div class="child-name lang-en">Emman</div>
       <div class="child-name lang-ar">إيمان</div>
       <div class="rel lang-en">Beloved Daughter Of</div>
       <div class="rel lang-ar">الابنة العزيزة لـ</div>
-      <div class="parents lang-en">Mr. [Father's Name] <span class="amp-small">&amp;</span> Mrs. [Mother's Name]</div>
-      <div class="parents lang-ar">السيد [اسم الوالد] <span class="amp-small">و</span> السيدة [اسم الوالدة]</div>
+      <div class="parents lang-en">Mr. Jamal Juma Abdallah <span class="amp-small">&amp;</span> Mrs. Hellen Kasmiro Okenyi Abraham</div>
+      <div class="parents lang-ar">السيد جمال جمعه عبدالله <span class="amp-small">و</span> السيدة هلن كاسميرو اوكينج أبراهم</div>
     </div>
 
     <div class="calligraphy-names lang-en" id="calli-wrap-en">
@@ -983,11 +1024,11 @@ html[dir="rtl"] #music-toast{ right:auto; left:24px; font-family:'Cairo',sans-se
     </div>
 
     <p class="hero-msg reveal lang-en">
-      With hearts full of joy, we invite you to witness the beginning of our forever —
+      With hearts full of joy, we invite you to witness the beginning of our forever
       an evening of love, laughter, and timeless celebration.
     </p>
     <p class="hero-msg reveal lang-ar">
-      بقلوب مفعمة بالفرح، ندعوكم لمشاركتنا بداية حكايتنا الأبدية —
+      بقلوب مفعمة بالفرح، ندعوكم لمشاركتنا بداية حكايتنا الأبدية,
       أمسية من الحب والبهجة والاحتفال الذي لا يُنسى.
     </p>
 
@@ -1011,7 +1052,7 @@ html[dir="rtl"] #music-toast{ right:auto; left:24px; font-family:'Cairo',sans-se
       <h2 class="head-script reveal lang-ar">حكاية حب تبدأ</h2>
       <p class="body-copy reveal lang-en">
         What began as a quiet glance across a crowded room has grown into a lifetime promise.
-        We are overjoyed to welcome you into this next chapter — a celebration of devotion,
+        We are overjoyed to welcome you into this next chapter. A celebration of devotion,
         family, and the quiet magic of finding home in another person.
       </p>
       <p class="body-copy reveal lang-ar">
@@ -1026,7 +1067,7 @@ html[dir="rtl"] #music-toast{ right:auto; left:24px; font-family:'Cairo',sans-se
     <div class="section-inner">
       <span class="eyebrow reveal lang-en">Meet The Couple</span>
       <span class="eyebrow reveal lang-ar">العروسان</span>
-      <h2 class="head-script reveal lang-en">Yoal &amp; Emaan</h2>
+      <h2 class="head-script reveal lang-en">Yoal &amp; Emman</h2>
       <h2 class="head-script reveal lang-ar">يوآل وإيمان</h2>
     </div>
     <div class="couple-grid">
@@ -1039,20 +1080,20 @@ html[dir="rtl"] #music-toast{ right:auto; left:24px; font-family:'Cairo',sans-se
         <h3 class="lang-ar">يوآل</h3>
         <div class="role lang-en">The Groom</div>
         <div class="role lang-ar">العريس</div>
-        <p class="lang-en">A devoted dreamer with an old soul, Yoal finds joy in quiet mornings, good coffee, and making Emaan laugh until she cries.</p>
-        <p class="lang-ar">صاحب روح هادئة وقلب حالم، يجد يوآل سعادته في الصباحات الهادئة، فنجان قهوة طيب، وإضحاك إيمان حتى تدمع عيناها.</p>
+        <p class="lang-en">A devoted dreamer with an old soul, Yoal finds joy in quiet mornings, good coffee, and making Emman laugh and Happy.</p>
+        <p class="lang-ar">حالمٌ مخلصٌ بروحٍ عتيقة، يجد يوآل سعادته في الصباحات الهادئة، وفنجان قهوةٍ جيد، وفي رسم الضحكة على وجه إيمان وإسعادها.</p>
       </div>
       <div class="couple-card reveal">
         <div class="portrait portrait-e">
           <div class="photo-fill portrait-e"></div>
           <div class="portrait-inner"><span class="lang-en">E</span><span class="lang-ar">إ</span></div>
         </div>
-        <h3 class="lang-en">Emaan</h3>
+        <h3 class="lang-en">Emman</h3>
         <h3 class="lang-ar">إيمان</h3>
         <div class="role lang-en">The Bride</div>
         <div class="role lang-ar">العروس</div>
-        <p class="lang-en">Graceful and warm-hearted, Emaan believes love is found in small gestures — and in Yoal, she found her lifelong constant.</p>
-        <p class="lang-ar">برقة وقلب دافئ، تؤمن إيمان بأن الحب يكمن في اللفتات الصغيرة — وفي يوآل، وجدت ثابتها الدائم.</p>
+        <p class="lang-en">Graceful and warm-hearted, Emman believes love is found in small gestures, and in Yoal, she found her lifelong constant.</p>
+        <p class="lang-ar">برقة وقلب دافئ، تؤمن إيمان بأن الحب يكمن في اللفتات الصغيرة, وفي يوآل، وجدت ثابتها الدائم.</p>
       </div>
     </div>
   </section>
@@ -1090,7 +1131,7 @@ html[dir="rtl"] #music-toast{ right:auto; left:24px; font-family:'Cairo',sans-se
         <div class="tl-year lang-ar">شتاء ٢٠٢٥</div>
         <div class="tl-title lang-en">The Proposal</div>
         <div class="tl-title lang-ar">لحظة الخطوبة</div>
-        <div class="tl-text lang-en">Beneath a sky full of stars, Yoal asked the question — and Emaan said yes before he could finish it.</div>
+        <div class="tl-text lang-en">Beneath a sky full of stars, Yoal asked the question — and Emman said yes before he could finish it.</div>
         <div class="tl-text lang-ar">تحت سماء مليئة بالنجوم، طرح يوآل السؤال — وأجابت إيمان بنعم قبل أن يكمل كلامه.</div>
       </div>
     </div>
@@ -1145,7 +1186,7 @@ html[dir="rtl"] #music-toast{ right:auto; left:24px; font-family:'Cairo',sans-se
     <div class="gallery-grid" id="gallery-grid"></div>
   </section>
 
-  <section id="venue" style="background:var(--beige);">
+  <section id="venue">
     <div class="section-inner">
       <span class="eyebrow reveal lang-en">Venue</span>
       <span class="eyebrow reveal lang-ar">مكان الحفل</span>
@@ -1176,7 +1217,7 @@ html[dir="rtl"] #music-toast{ right:auto; left:24px; font-family:'Cairo',sans-se
     </div>
   </section>
 
-  <section id="rsvp" style="background:var(--beige);">
+  <section id="rsvp">
     <div class="section-inner">
       <span class="eyebrow reveal lang-en">RSVP</span>
       <span class="eyebrow reveal lang-ar">تأكيد الحضور</span>
@@ -1233,14 +1274,14 @@ html[dir="rtl"] #music-toast{ right:auto; left:24px; font-family:'Cairo',sans-se
       <div class="gift-box reveal">
         <p class="lang-en">Should you wish to honor us with a gift, a contribution toward our new home together
         would be cherished beyond words.<br/><br/>
-        Bank: [Bank Name] · Account Name: Yoal &amp; Emaan · Account No: [XXXX XXXX XXXX]</p>
+        Bank: [Bank Name] · Account Name: Yoal &amp; Emman · Account No: [XXXX XXXX XXXX]</p>
         <p class="lang-ar">إن رغبتم في تكريمنا بهدية، فإن أي مساهمة نحو بيتنا الجديد ستكون موضع تقدير كبير.<br/><br/>
         البنك: [اسم البنك] · اسم الحساب: يوآل وإيمان · رقم الحساب: [XXXX XXXX XXXX]</p>
       </div>
     </div>
   </section>
 
-  <section id="wishes" style="background:var(--beige);">
+  <section id="wishes">
     <div class="section-inner">
       <span class="eyebrow reveal lang-en">Guest Wishes</span>
       <span class="eyebrow reveal lang-ar">رسائل الضيوف</span>
@@ -1283,7 +1324,7 @@ html[dir="rtl"] #music-toast{ right:auto; left:24px; font-family:'Cairo',sans-se
     </svg>
     <p class="blessing reveal lang-en" style="font-size:clamp(17px,2.5vw,22px); max-width:540px; margin:0 auto 40px; line-height:1.9;">We cannot wait to celebrate this beautiful day with you.</p>
     <p class="blessing reveal lang-ar" style="font-size:clamp(17px,2.5vw,22px); max-width:540px; margin:0 auto 40px; line-height:1.9;">لا يسعنا الانتظار للاحتفال بهذا اليوم الجميل معكم.</p>
-    <div class="calli-name reveal lang-en" style="font-size:clamp(50px,9.5vw,92px);">Yoal &amp; Emaan</div>
+    <div class="calli-name reveal lang-en" style="font-size:clamp(50px,9.5vw,92px);">Yoal &amp; Emman</div>
     <div class="calli-name reveal lang-ar" style="font-size:clamp(42px,7.5vw,72px);">يوآل وإيمان</div>
   </section>
 
@@ -1305,7 +1346,7 @@ html[dir="rtl"] #music-toast{ right:auto; left:24px; font-family:'Cairo',sans-se
   </section>
 
   <footer>
-    <span class="fname lang-en">Yoal &amp; Emaan</span>
+    <span class="fname lang-en">Yoal &amp; Emman</span>
     <span class="fname lang-ar">يوآل وإيمان</span>
     <span class="lang-en">14 November 2026 · The Magnolia Estate · With Love, Always</span>
     <span class="lang-ar">١٤ نوفمبر ٢٠٢٦ · قاعة مانوليا · بكل حب، دائمًا</span>
@@ -1452,7 +1493,7 @@ function startCalligraphy(){
   const ampEl = document.getElementById('calli-amp');
   const penTip = document.getElementById('pen-tip');
   yoalEl.innerHTML = letterSpans('Yoal');
-  emaanEl.innerHTML = letterSpans('Emaan');
+  emaanEl.innerHTML = letterSpans('Emman');
 
   const tl = gsap.timeline({delay:.35});
 
